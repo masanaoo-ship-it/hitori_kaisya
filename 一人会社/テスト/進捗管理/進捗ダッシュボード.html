@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>進捗ダッシュボード</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1f29;--sub:#4a5363;--line:#d5dae2;--head:#1f3a5f;
+--todo:#eef0f3;--todo-i:#3b4352;--doing:#dbe9ff;--doing-i:#0b3d91;--wait:#fff0c2;--wait-i:#6b4700;
+--done:#d9f2e3;--done-i:#0f5132;--na:#fff;--na-i:#5d6676;--over:#b3261e;--soon:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","BIZ UDGothic","UD デジタル 教科書体 NP-R","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-size:17px;line-height:1.6}
+main{max-width:1500px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:21px;margin:36px 0 10px;padding-left:10px;border-left:6px solid var(--head)}
+.meta{color:var(--sub);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .n{font-size:34px;font-weight:700;line-height:1.2}
+.tile .l{color:var(--sub);font-size:16px}
+.tile.alert{border:2px solid var(--over)}
+.tile.alert .n::before{content:"！ ";color:var(--over)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:16px}
+th{background:var(--head);color:#fff;white-space:nowrap;font-weight:700}
+tr:last-child td{border-bottom:none}
+td.num{text-align:right;white-space:nowrap}
+.chip{display:inline-block;padding:2px 8px;border-radius:6px;border:1px solid transparent;white-space:nowrap;font-size:16px}
+.s-todo{background:var(--todo);color:var(--todo-i);border-color:#b7bdc8}
+.s-doing{background:var(--doing);color:var(--doing-i);border-color:#7fa6e6;font-weight:700}
+.s-wait{background:var(--wait);color:var(--wait-i);border-color:#d1a52c;font-weight:700}
+.s-done{background:var(--done);color:var(--done-i);border-color:#7dbf99}
+.s-na{background:var(--na);color:var(--na-i);border-color:var(--line)}
+.s-blank{background:#fff;color:var(--sub);border:1px dashed #8d95a3}
+.flag{display:inline-block;padding:0 6px;border-radius:4px;font-weight:700;white-space:nowrap;font-size:16px}
+.flag.over{color:#fff;background:var(--over)}
+.flag.soon{color:var(--soon);border:1px solid var(--soon);background:#fff}
+.empty{padding:18px;color:var(--sub)}
+.warn{background:#fdecea;border:2px solid var(--over);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.legend{color:var(--sub);margin:8px 0 0}
+code{background:#eceff3;padding:1px 5px;border-radius:4px;font-size:16px}
+</style></head><body><main>
+<h1>進捗ダッシュボード</h1><p class="meta">作成日時：2026-11-27 22:56　／　基準日：2026-11-27　／　元データ：<code>進捗管理/案件進捗台帳.xlsx</code></p><div class="tiles"><div class="tile"><div class="n">0</div><div class="l">進行中の案件</div></div><div class="tile"><div class="n">0</div><div class="l">対応期限を過ぎた案件</div></div><div class="tile"><div class="n">0</div><div class="l">希望納期を過ぎた案件</div></div><div class="tile"><div class="n">0</div><div class="l">7日以内に希望納期</div></div><div class="tile"><div class="n">0</div><div class="l">外注：未納品・手配中</div></div><div class="tile"><div class="n">0</div><div class="l">外注：納品予定超過</div></div><div class="tile"><div class="n">0</div><div class="l">外注：社長承認が未承認</div></div><div class="tile"><div class="n">0</div><div class="l">未処理の受入ファイル</div></div><div class="tile"><div class="n">0</div><div class="l">要確認の受入ファイル</div></div></div><h2>進行中の案件（希望納期の近い順）</h2><div class="wrap"><div class="empty">進行中の案件はまだ登録されていません。受入フォルダにファイルを置いて「受入ファイルを処理して」と依頼してください。</div></div><h2>外注の状況</h2><div class="wrap"><div class="empty">手配中の外注はありません。</div></div><h2>受入フォルダの未処理ファイル</h2><div class="wrap"><table><thead><tr><th>部門</th><th>フォルダ</th><th>件数</th><th>ファイル（置いた日）</th></tr></thead><tbody><tr><td>伝票の写真</td><td><code>伝票/未処理</code></td><td class='num'>0</td><td>なし</td></tr><tr><td>営業</td><td><code>営業/受入/未処理</code></td><td class='num'>0</td><td>なし</td></tr><tr><td>営業（名刺）</td><td><code>営業/名刺/未整理</code></td><td class='num'>0</td><td>なし</td></tr><tr><td>経理</td><td><code>経理/受入/未処理</code></td><td class='num'>0</td><td>なし</td></tr><tr><td>経理（領収書）</td><td><code>経理/領収書/未分類</code></td><td class='num'>0</td><td>なし</td></tr><tr><td>印刷・製本・加工・外注</td><td><code>印刷/受入/未処理</code></td><td class='num'>0</td><td>なし</td></tr></tbody></table></div></main></body></html>

@@ -1,0 +1,17 @@
+{
+  "_説明": "Thunderbird で確認する受信箱の一覧です。『受信箱』は Thunderbird プロファイルフォルダからの相対パス。対象を増やすときは行を追加します。",
+  "プロファイル": "~/Library/Thunderbird/Profiles/3c0rclvy.default",
+  "アカウント": [
+    {
+      "名前": "diprint@chiba.email.ne.jp",
+      "受信箱": "Mail/pop.asahi-net.or.jp/Inbox"
+    },
+    {
+      "名前": "Masanao.o@dandpmedia.net",
+      "受信箱": "ImapMail/imap.gmail-23.com/INBOX"
+    }
+  ],
+  "初回にさかのぼる時間": 24,
+  "最大さかのぼり日数": 7,
+  "本文の最大文字数": 800
+}
